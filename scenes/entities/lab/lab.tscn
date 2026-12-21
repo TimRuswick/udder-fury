@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/lab/lab.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://assets/models/lab.glb" id="model"]
+[ext_resource type="PackedScene" path="res://assets/models/cow.glb" id="cow"]
+[ext_resource type="Script" path="res://scripts/components/juice/flash.gd" id="flash"]
+[ext_resource type="Script" path="res://scripts/components/juice/punch.gd" id="punch"]
+[ext_resource type="Script" path="res://scripts/components/juice/squash_stretch.gd" id="squash"]
+[ext_resource type="Script" path="res://scripts/components/juice/bob.gd" id="bob"]
+[ext_resource type="Material" path="res://assets/materials/reward_yellow.tres" id="yellow"]
+
+[sub_resource type="TorusMesh" id="ring"]
+material = ExtResource("yellow")
+inner_radius = 2.75
+outer_radius = 3.05
+rings = 24
+ring_segments = 4
+
+[node name="Lab" type="Node3D"]
+script = ExtResource("gd")
+
+[node name="Body" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Model" parent="Body" instance=ExtResource("model")]
+unique_name_in_owner = true
+
+[node name="FreeRing" type="MeshInstance3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+cast_shadow = 0
+mesh = SubResource("ring")
+
+[node name="Bob" type="Node" parent="Body/FreeRing"]
+script = ExtResource("bob")
+active = true
+amount = 0.12
+
+[node name="HitFlash" type="Node" parent="Body"]
+unique_name_in_owner = true
+script = ExtResource("flash")
+hold_time = 0.03
+fade_time = 0.08
+
+[node name="Punch" type="Node" parent="Body"]
+unique_name_in_owner = true
+script = ExtResource("punch")
+amount = 0.06
+grow_time = 0.02
+settle_time = 0.14
+
+[node name="Squash" type="Node" parent="Body"]
+unique_name_in_owner = true
+script = ExtResource("squash")
+
+[node name="Cow" parent="." instance=ExtResource("cow")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)

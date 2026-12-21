@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "space"
+specular_mode = 2
+albedo_color = Color(0.0784, 0.0627, 0.2275, 1)
+roughness = 1.0

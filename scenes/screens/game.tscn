@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/game.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://scenes/levels/world.tscn" id="world"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/screens/title_screen.tscn" id="title_screen"]
+[ext_resource type="PackedScene" path="res://scenes/screens/upgrade_screen.tscn" id="upgrade_screen"]
+[ext_resource type="PackedScene" path="res://scenes/screens/pause_screen.tscn" id="pause_screen"]
+[ext_resource type="PackedScene" path="res://scenes/screens/end_screen.tscn" id="end_screen"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/crosshair.svg" id="cross"]
+
+[node name="Game" type="Node"]
+process_mode = 3
+script = ExtResource("gd")
+crosshair = ExtResource("cross")
+
+[node name="World" parent="." instance=ExtResource("world")]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="Screens" type="CanvasLayer" parent="."]
+
+[node name="Hud" parent="Screens" instance=ExtResource("hud")]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="UpgradeScreen" parent="Screens" instance=ExtResource("upgrade_screen")]
+unique_name_in_owner = true
+visible = false
+
+[node name="EndScreen" parent="Screens" instance=ExtResource("end_screen")]
+unique_name_in_owner = true
+visible = false
+
+[node name="TitleScreen" parent="Screens" instance=ExtResource("title_screen")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PauseScreen" parent="Screens" instance=ExtResource("pause_screen")]
+unique_name_in_owner = true
+visible = false

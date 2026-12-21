@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/title_screen.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/menu_button.tscn" id="btn"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="pop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/key_prompt.tscn" id="prompt"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("gd")
+
+[node name="Name" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 400.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = -16
+
+[node name="Title" type="Label" parent="Name"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "UI_GAME_TITLE"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Name"]
+layout_mode = 2
+theme_type_variation = &"SubLabel"
+text = "UI_TAGLINE"
+horizontal_alignment = 1
+
+[node name="TitlePop" type="Node" parent="Name"]
+unique_name_in_owner = true
+script = ExtResource("pop")
+start_scale = 0.6
+overshoot = 0.07
+grow_time = 0.09
+settle_time = 0.08
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -330.0
+offset_right = 400.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Play" parent="Buttons" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "UI_PLAY"
+
+[node name="Quit" parent="Buttons" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "UI_QUIT"
+
+[node name="Controls" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -90.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Fly" parent="Controls" instance=ExtResource("prompt")]
+layout_mode = 2
+key_name = "KEY_WASD"
+pad_name = "PAD_LSTICK"
+action_key = "PROMPT_FLY"
+
+[node name="Shoot" parent="Controls" instance=ExtResource("prompt")]
+layout_mode = 2
+key_name = "KEY_LMB"
+pad_name = "PAD_RSTICK"
+action_key = "PROMPT_SHOOT"
+
+[node name="Dash" parent="Controls" instance=ExtResource("prompt")]
+layout_mode = 2
+key_name = "KEY_SHIFT"
+pad_name = "PAD_RB"
+action_key = "PROMPT_DASH"
+
+[node name="Beam" parent="Controls" instance=ExtResource("prompt")]
+layout_mode = 2
+key_name = "KEY_SPACE"
+pad_name = "PAD_LT"
+action_key = "PROMPT_BEAM"

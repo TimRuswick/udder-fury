@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/heart.gd" id="gd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_full.svg" id="full"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/heart_empty.svg" id="empty"]
+[ext_resource type="Script" path="res://scripts/components/juice/punch.gd" id="punch"]
+
+[node name="Heart" type="TextureRect"]
+custom_minimum_size = Vector2(56, 56)
+texture = ExtResource("full")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("gd")
+full_texture = ExtResource("full")
+empty_texture = ExtResource("empty")
+
+[node name="Punch" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("punch")
+amount = 0.7
+settle_time = 0.3

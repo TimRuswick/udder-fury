@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/wave_def.gd" id="gd"]
+[ext_resource type="Script" path="res://scripts/defs/spawn_group.gd" id="group"]
+[ext_resource type="Resource" path="res://assets/data/enemies/scout.tres" id="scout"]
+[ext_resource type="Resource" path="res://assets/data/enemies/stinger.tres" id="stinger"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 12
+start = 0
+interval = 1.8
+together = false
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("group")
+enemy = ExtResource("stinger")
+count = 3
+start = 5
+interval = 0.3
+together = true
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("group")
+enemy = ExtResource("stinger")
+count = 6
+start = 12
+interval = 2.2
+together = false
+
+[sub_resource type="Resource" id="g3"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 5
+start = 22
+interval = 0.25
+together = true
+
+[resource]
+script = ExtResource("gd")
+groups = Array[ExtResource("group")]([SubResource("g0"), SubResource("g1"), SubResource("g2"), SubResource("g3")])
+max_alive = 11
+has_lab = true
+lab_delay = 6.0
+lab_countdown = 50.0
+dome_health = 14.0

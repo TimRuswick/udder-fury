@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/weapons/missile_bay.gd" id="gd"]
+[ext_resource type="Resource" path="res://assets/data/weapons/moossiles.tres" id="weapon"]
+[ext_resource type="PackedScene" path="res://scenes/entities/weapons/moossile.tscn" id="missile"]
+
+[node name="MissileBay" type="Node3D"]
+script = ExtResource("gd")
+weapon = ExtResource("weapon")
+missile_scene = ExtResource("missile")

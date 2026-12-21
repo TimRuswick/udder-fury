@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/components/juice/button_feel.gd" id="feel"]
+
+[node name="MenuButton" type="Button"]
+custom_minimum_size = Vector2(380, 0)
+action_mode = 0
+text = "UI_PLAY"
+
+[node name="ButtonFeel" type="Node" parent="."]
+script = ExtResource("feel")

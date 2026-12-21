@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/weapon_def.gd" id="gd"]
+
+[resource]
+script = ExtResource("gd")
+damage = 3.0
+fire_rate = 0.6
+speed = 26.0
+reach = 42.0
+hit_radius = 0.6
+sound = &"missile_launch"
+turn_rate = 320.0
+blast_radius = 4.0

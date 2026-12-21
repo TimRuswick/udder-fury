@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/world.gd" id="gd"]
+[ext_resource type="Shader" path="res://assets/shaders/atmosphere.gdshader" id="air"]
+[ext_resource type="Shader" path="res://assets/shaders/fury_ring.gdshader" id="ring_shader"]
+[ext_resource type="PackedScene" path="res://scenes/entities/planet/planet.tscn" id="planet"]
+[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/entities/lab/lab.tscn" id="lab"]
+[ext_resource type="PackedScene" path="res://scenes/entities/weapons/missile_bay.tscn" id="missiles"]
+[ext_resource type="PackedScene" path="res://scenes/entities/weapons/bell_ring.tscn" id="bells"]
+[ext_resource type="PackedScene" path="res://scenes/entities/shots/player_shots.tscn" id="pshots"]
+[ext_resource type="PackedScene" path="res://scenes/entities/shots/enemy_shots.tscn" id="eshots"]
+[ext_resource type="PackedScene" path="res://scenes/effects/fx.tscn" id="fx"]
+[ext_resource type="Script" path="res://scenes/entities/enemies/enemy_field.gd" id="field"]
+[ext_resource type="Script" path="res://scenes/screens/camera_rig.gd" id="rig"]
+[ext_resource type="Script" path="res://scripts/components/juice/screen_shake.gd" id="shake"]
+[ext_resource type="Script" path="res://scripts/components/juice/hit_pause.gd" id="pause"]
+[ext_resource type="Script" path="res://scripts/systems/wave_director.gd" id="director"]
+[ext_resource type="Resource" path="res://assets/data/enemies/scout.tres" id="scout"]
+[ext_resource type="Resource" path="res://assets/data/enemies/stinger.tres" id="stinger"]
+[ext_resource type="Resource" path="res://assets/data/enemies/tripod.tres" id="tripod"]
+[ext_resource type="Resource" path="res://assets/data/waves/wave_1.tres" id="w1"]
+[ext_resource type="Resource" path="res://assets/data/waves/wave_2.tres" id="w2"]
+[ext_resource type="Resource" path="res://assets/data/waves/wave_3.tres" id="w3"]
+[ext_resource type="Resource" path="res://assets/data/waves/wave_4.tres" id="w4"]
+[ext_resource type="Resource" path="res://assets/data/waves/wave_5.tres" id="w5"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.078, 0.063, 0.227, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.8, 1, 1)
+ambient_light_energy = 0.36
+
+[sub_resource type="ShaderMaterial" id="air_mat"]
+render_priority = -10
+shader = ExtResource("air")
+shader_parameter/planet_radius = 50.0
+shader_parameter/thickness = 16.0
+shader_parameter/falloff = 1.8
+shader_parameter/strength = 1.0
+
+[sub_resource type="SphereMesh" id="air_mesh"]
+material = SubResource("air_mat")
+radius = 95.0
+height = 190.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="ring_mat"]
+shader = ExtResource("ring_shader")
+
+[sub_resource type="CylinderMesh" id="ring_mesh"]
+material = SubResource("ring_mat")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 6.0
+radial_segments = 40
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="World" type="Node3D"]
+script = ExtResource("gd")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819, -0.439, 0.369, 0, 0.643, 0.766, -0.574, -0.627, 0.527, 0, 90, 0)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 0.52
+shadow_enabled = true
+shadow_opacity = 0.7
+directional_shadow_mode = 0
+directional_shadow_max_distance = 75.0
+
+[node name="Atmosphere" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("air_mesh")
+
+[node name="Planet" parent="." instance=ExtResource("planet")]
+unique_name_in_owner = true
+transform = Transform3D(-0.11615, 0.99122, -0.06319, -0.87071, -0.13222, -0.47370, -0.47789, 0.00000, 0.87842, 0, 0, 0)
+
+[node name="Enemies" type="Node3D" parent="Planet"]
+unique_name_in_owner = true
+script = ExtResource("field")
+kinds = Array[Resource("res://scripts/defs/enemy_def.gd")]([ExtResource("scout"), ExtResource("stinger"), ExtResource("tripod")])
+
+[node name="Lab" parent="Planet" instance=ExtResource("lab")]
+unique_name_in_owner = true
+
+[node name="MissileBay" parent="Planet" instance=ExtResource("missiles")]
+unique_name_in_owner = true
+
+[node name="PlayerShots" parent="Planet" instance=ExtResource("pshots")]
+unique_name_in_owner = true
+
+[node name="EnemyShots" parent="Planet" instance=ExtResource("eshots")]
+unique_name_in_owner = true
+
+[node name="FuryRing" type="MeshInstance3D" parent="Planet"]
+unique_name_in_owner = true
+custom_aabb = AABB(-3, -4, -3, 6, 8, 6)
+cast_shadow = 0
+mesh = SubResource("ring_mesh")
+
+[node name="Fx" parent="Planet" instance=ExtResource("fx")]
+unique_name_in_owner = true
+
+[node name="Player" parent="." instance=ExtResource("player")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 55, 0)
+
+[node name="BellRing" parent="Player" instance=ExtResource("bells")]
+unique_name_in_owner = true
+
+[node name="CameraRig" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 55, 0)
+script = ExtResource("rig")
+
+[node name="Camera" type="Camera3D" parent="CameraRig"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.6947, 0.7193, 0, -0.7193, 0.6947, 0, 20, 15)
+current = true
+fov = 52.0
+near = 0.5
+far = 600.0
+
+[node name="Shake" type="Node" parent="CameraRig/Camera"]
+script = ExtResource("shake")
+max_offset = Vector2(0.9, 0.7)
+
+[node name="HitPause" type="Node" parent="."]
+script = ExtResource("pause")
+
+[node name="Director" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("director")
+waves = Array[Resource("res://scripts/defs/wave_def.gd")]([ExtResource("w1"), ExtResource("w2"), ExtResource("w3"), ExtResource("w4"), ExtResource("w5")])

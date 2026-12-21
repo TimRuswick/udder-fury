@@ -1,2 +1,71 @@
 keys,en
 UI_GAME_TITLE,Udder Fury
+UI_TAGLINE,They abducted the wrong cow.
+UI_PLAY,Play
+UI_QUIT,Quit
+UI_RESUME,Keep fighting
+UI_RESTART,Start over
+UI_TO_TITLE,Title screen
+UI_PAUSED,Paused
+UI_WAVE,Wave %d
+UI_FINAL_WAVE,Final wave
+UI_WAVE_CLEAR,Wave clear!
+UI_WAVE_SUB,Shoot the purple ones
+UI_LAB_LANDED,A lab has landed!
+UI_LAB_SUB,Crack the glass before time runs out
+UI_COW_FREE,He's out!
+UI_COW_FREE_SUB,Beam him up
+UI_COW_LOST,They took him...
+UI_COW_LOST_SUB,No extra upgrade this time
+UI_FURY,UDDER FURY!
+UI_FURY_SUB,Nothing can hurt you
+UI_FURY_METER,Fury
+UI_DASH_METER,Dash
+UI_LIFT_METER,Lifting
+UI_PICK_UPGRADE,Pick an upgrade
+UI_PICKS_LEFT,%d more pick for the cows you saved
+UI_PICKS_LEFT_MANY,%d more picks for the cows you saved
+UI_NEW_WEAPON,New weapon
+UI_LEVEL,Level %d
+UI_WON,The herd is free!
+UI_WON_SUB,And the planet is yours again.
+UI_LOST,Cow down!
+UI_LOST_SUB,He's only getting angrier.
+UI_AGAIN,Fly again
+UI_STAT_WAVES,Waves cleared
+UI_STAT_ALIENS,Aliens destroyed
+UI_STAT_COWS,Cows saved
+UI_STAT_TIME,Time
+PROMPT_FLY,Fly
+PROMPT_SHOOT,Aim and shoot
+PROMPT_DASH,Dash through danger
+PROMPT_BEAM,Hold over the cow to beam him up
+KEY_WASD,WASD
+KEY_LMB,Mouse
+KEY_SHIFT,Shift
+KEY_SPACE,Space
+PAD_LSTICK,L stick
+PAD_RSTICK,R stick
+PAD_RB,RB
+PAD_LT,LT
+ENEMY_SCOUT,Scout
+ENEMY_STINGER,Stinger
+ENEMY_TRIPOD,Tripod
+UPG_WHOLE_MILK,Whole Milk
+UPG_WHOLE_MILK_DESC,Everything you fire hits 35% harder.
+UPG_FAST_POUR,Fast Pour
+UPG_FAST_POUR_DESC,The Milk Blaster fires 25% faster.
+UPG_UDDER_SPRAY,Udder Spray
+UPG_UDDER_SPRAY_DESC,One more stream of milk per shot.
+UPG_CURDLED_ROUNDS,Curdled Rounds
+UPG_CURDLED_ROUNDS_DESC,Shots go through one more alien.
+UPG_MOOSSILES,Moo-ssiles
+UPG_MOOSSILES_DESC,Homing milk bottles launch by themselves. One more each level.
+UPG_COWBELLS,Cowbells
+UPG_COWBELLS_DESC,Two more bells circle you and smash what they touch.
+UPG_HOT_HOOVES,Hot Hooves
+UPG_HOT_HOOVES_DESC,Fly 12% faster and dash 20% sooner.
+UPG_STRONG_BEAM,Strong Beam
+UPG_STRONG_BEAM_DESC,Lift cows 40% faster from farther away.
+UPG_THICK_HIDE,Thick Hide
+UPG_THICK_HIDE_DESC,"One more heart, and heal two right now."

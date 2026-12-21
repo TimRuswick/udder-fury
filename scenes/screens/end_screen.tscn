@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/end_screen.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/menu_button.tscn" id="btn"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="pop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/stat_row.tscn" id="stat"]
+
+[node name="EndScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("gd")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.078, 0.063, 0.227, 0.45)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -300.0
+offset_right = 350.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Col" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Head" type="Label" parent="Panel/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeadLabel"
+text = "UI_LOST"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="Panel/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_LOST_SUB"
+horizontal_alignment = 1
+
+[node name="Waves" parent="Panel/Col" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "UI_STAT_WAVES"
+
+[node name="Aliens" parent="Panel/Col" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "UI_STAT_ALIENS"
+
+[node name="Cows" parent="Panel/Col" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "UI_STAT_COWS"
+
+[node name="Time" parent="Panel/Col" instance=ExtResource("stat")]
+unique_name_in_owner = true
+layout_mode = 2
+label_key = "UI_STAT_TIME"
+
+[node name="Again" parent="Panel/Col" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "UI_AGAIN"
+
+[node name="Title" parent="Panel/Col" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "UI_TO_TITLE"
+
+[node name="PanelPop" type="Node" parent="Panel"]
+unique_name_in_owner = true
+script = ExtResource("pop")
+start_scale = 0.6
+overshoot = 0.07
+grow_time = 0.09
+settle_time = 0.08

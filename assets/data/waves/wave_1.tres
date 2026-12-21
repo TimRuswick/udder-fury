@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/wave_def.gd" id="gd"]
+[ext_resource type="Script" path="res://scripts/defs/spawn_group.gd" id="group"]
+[ext_resource type="Resource" path="res://assets/data/enemies/scout.tres" id="scout"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 4
+start = 0
+interval = 0.25
+together = true
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 6
+start = 4
+interval = 1.6
+together = false
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 5
+start = 13
+interval = 0.25
+together = true
+
+[sub_resource type="Resource" id="g3"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 5
+start = 18
+interval = 1.4
+together = false
+
+[resource]
+script = ExtResource("gd")
+groups = Array[ExtResource("group")]([SubResource("g0"), SubResource("g1"), SubResource("g2"), SubResource("g3")])
+max_alive = 9

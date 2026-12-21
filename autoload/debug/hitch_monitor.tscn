@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://autoload/debug/hitch_monitor.gd" id="1_hitch"]
+
+[node name="HitchMonitor" type="CanvasLayer"]
+process_mode = 3
+layer = 128
+script = ExtResource("1_hitch")
+
+[node name="Overlay" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 360.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "FPS"

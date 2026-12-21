@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/enemy_def.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/tripod.tscn" id="scene"]
+
+[resource]
+script = ExtResource("gd")
+scene = ExtResource("scene")
+name_key = "ENEMY_TRIPOD"
+pool_size = 10
+health = 12.0
+hit_radius = 2.0
+blast_scale = 1.6
+speed = 4.5
+turn_rate = 90.0
+keep_distance = 18.0
+attack_range = 27.0
+cooldown = 3.0
+warn_time = 0.65
+shots = 3
+spread_degrees = 15.0
+shot_speed = 14.0
+aim_ahead = 0.5

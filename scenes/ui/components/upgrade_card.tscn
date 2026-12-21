@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/upgrade_card.gd" id="gd"]
+[ext_resource type="Script" path="res://scripts/components/juice/button_feel.gd" id="feel"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="pop"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/moossiles.tres" id="preview"]
+
+[sub_resource type="StyleBoxFlat" id="pip"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="UpgradeCard" type="Button"]
+custom_minimum_size = Vector2(430, 560)
+theme_type_variation = &"Card"
+action_mode = 0
+script = ExtResource("gd")
+preview = ExtResource("preview")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 34
+
+[node name="Col" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="NewTag" type="PanelContainer" parent="Margin/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"Tag"
+
+[node name="Text" type="Label" parent="Margin/Col/NewTag"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+text = "UI_NEW_WEAPON"
+
+[node name="Icon" type="TextureRect" parent="Margin/Col"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Margin/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubLabel"
+text = "UPG_MOOSSILES"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Desc" type="Label" parent="Margin/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"BodyLabel"
+text = "UPG_MOOSSILES_DESC"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Pips" type="HBoxContainer" parent="Margin/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Pip1" type="Panel" parent="Margin/Col/Pips"]
+custom_minimum_size = Vector2(38, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("pip")
+
+[node name="Pip2" type="Panel" parent="Margin/Col/Pips"]
+custom_minimum_size = Vector2(38, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("pip")
+
+[node name="Pip3" type="Panel" parent="Margin/Col/Pips"]
+custom_minimum_size = Vector2(38, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("pip")
+
+[node name="Pip4" type="Panel" parent="Margin/Col/Pips"]
+custom_minimum_size = Vector2(38, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("pip")
+
+[node name="Pip5" type="Panel" parent="Margin/Col/Pips"]
+custom_minimum_size = Vector2(38, 14)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("pip")
+
+[node name="ButtonFeel" type="Node" parent="."]
+script = ExtResource("feel")
+hover_scale = 1.05
+press_scale = 0.95
+
+[node name="PopIn" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pop")
+start_scale = 0.5
+overshoot = 0.08
+grow_time = 0.09
+settle_time = 0.08

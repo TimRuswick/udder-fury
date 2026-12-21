@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/player/tractor_beam.gd" id="gd"]
+[ext_resource type="Shader" path="res://assets/shaders/tractor_beam.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+shader = ExtResource("shader")
+shader_parameter/beam_color = Color(1, 0.435, 0.64, 1)
+shader_parameter/ring_color = Color(1, 0.97, 0.91, 1)
+shader_parameter/rings = 5.0
+shader_parameter/climb = 2.2
+shader_parameter/opacity = 0.34
+shader_parameter/ring_opacity = 0.7
+
+[sub_resource type="CylinderMesh" id="cone"]
+material = SubResource("mat")
+top_radius = 0.2
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 12
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="Beam" type="Node3D"]
+script = ExtResource("gd")
+
+[node name="Cone" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+cast_shadow = 0
+mesh = SubResource("cone")

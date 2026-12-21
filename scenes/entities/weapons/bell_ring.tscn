@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/weapons/bell_ring.gd" id="gd"]
+[ext_resource type="Resource" path="res://assets/data/weapons/cowbells.tres" id="weapon"]
+[ext_resource type="PackedScene" path="res://assets/models/cowbell.glb" id="model"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="pop"]
+
+[node name="BellRing" type="Node3D"]
+script = ExtResource("gd")
+weapon = ExtResource("weapon")
+
+[node name="Bells" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Bell1" type="Node3D" parent="Bells"]
+visible = false
+
+[node name="Model" parent="Bells/Bell1" instance=ExtResource("model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="PopIn" type="Node" parent="Bells/Bell1"]
+script = ExtResource("pop")
+
+[node name="Bell2" type="Node3D" parent="Bells"]
+visible = false
+
+[node name="Model" parent="Bells/Bell2" instance=ExtResource("model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="PopIn" type="Node" parent="Bells/Bell2"]
+script = ExtResource("pop")
+
+[node name="Bell3" type="Node3D" parent="Bells"]
+visible = false
+
+[node name="Model" parent="Bells/Bell3" instance=ExtResource("model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="PopIn" type="Node" parent="Bells/Bell3"]
+script = ExtResource("pop")
+
+[node name="Bell4" type="Node3D" parent="Bells"]
+visible = false
+
+[node name="Model" parent="Bells/Bell4" instance=ExtResource("model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="PopIn" type="Node" parent="Bells/Bell4"]
+script = ExtResource("pop")
+
+[node name="Bell5" type="Node3D" parent="Bells"]
+visible = false
+
+[node name="Model" parent="Bells/Bell5" instance=ExtResource("model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="PopIn" type="Node" parent="Bells/Bell5"]
+script = ExtResource("pop")
+
+[node name="Bell6" type="Node3D" parent="Bells"]
+visible = false
+
+[node name="Model" parent="Bells/Bell6" instance=ExtResource("model")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="PopIn" type="Node" parent="Bells/Bell6"]
+script = ExtResource("pop")

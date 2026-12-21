@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/enemy_def.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://scenes/entities/enemies/stinger.tscn" id="scene"]
+
+[resource]
+script = ExtResource("gd")
+scene = ExtResource("scene")
+name_key = "ENEMY_STINGER"
+pool_size = 18
+health = 2.0
+hit_radius = 1.45
+blast_scale = 0.9
+speed = 13.0
+turn_rate = 220.0
+keep_distance = 17.0
+attack_range = 20.0
+cooldown = 2.2
+warn_time = 0.6
+shots = 0
+ram_speed = 32.0
+ram_time = 1.0
+aim_ahead = 0.55

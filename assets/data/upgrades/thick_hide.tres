@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/upgrade_def.gd" id="gd"]
+[ext_resource type="Script" path="res://scripts/defs/stat_mod.gd" id="mod"]
+[ext_resource type="Texture2D" path="res://assets/sprites/upgrades/thick_hide.svg" id="icon"]
+
+[sub_resource type="Resource" id="m0"]
+script = ExtResource("mod")
+stat = 10
+add = 1.0
+multiply = 1
+
+[resource]
+script = ExtResource("gd")
+id = &"thick_hide"
+name_key = "UPG_THICK_HIDE"
+desc_key = "UPG_THICK_HIDE_DESC"
+icon = ExtResource("icon")
+max_level = 3
+is_weapon = false
+mods = Array[ExtResource("mod")]([SubResource("m0")])
+heal = 2

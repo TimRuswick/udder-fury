@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="WaveDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/wave_def.gd" id="gd"]
+[ext_resource type="Script" path="res://scripts/defs/spawn_group.gd" id="group"]
+[ext_resource type="Resource" path="res://assets/data/enemies/scout.tres" id="scout"]
+[ext_resource type="Resource" path="res://assets/data/enemies/stinger.tres" id="stinger"]
+[ext_resource type="Resource" path="res://assets/data/enemies/tripod.tres" id="tripod"]
+
+[sub_resource type="Resource" id="g0"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 7
+start = 0
+interval = 0.2
+together = true
+
+[sub_resource type="Resource" id="g1"]
+script = ExtResource("group")
+enemy = ExtResource("stinger")
+count = 7
+start = 4
+interval = 0.2
+together = true
+
+[sub_resource type="Resource" id="g2"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 18
+start = 7
+interval = 1.2
+together = false
+
+[sub_resource type="Resource" id="g3"]
+script = ExtResource("group")
+enemy = ExtResource("tripod")
+count = 6
+start = 8
+interval = 4.5
+together = false
+
+[sub_resource type="Resource" id="g4"]
+script = ExtResource("group")
+enemy = ExtResource("stinger")
+count = 14
+start = 12
+interval = 1.4
+together = false
+
+[sub_resource type="Resource" id="g5"]
+script = ExtResource("group")
+enemy = ExtResource("scout")
+count = 8
+start = 26
+interval = 0.15
+together = true
+
+[sub_resource type="Resource" id="g6"]
+script = ExtResource("group")
+enemy = ExtResource("stinger")
+count = 6
+start = 34
+interval = 0.15
+together = true
+
+[resource]
+script = ExtResource("gd")
+groups = Array[ExtResource("group")]([SubResource("g0"), SubResource("g1"), SubResource("g2"), SubResource("g3"), SubResource("g4"), SubResource("g5"), SubResource("g6")])
+max_alive = 22
+has_lab = true
+lab_delay = 4.0
+lab_countdown = 42.0
+dome_health = 30.0
+guard = ExtResource("tripod")
+guard_count = 2

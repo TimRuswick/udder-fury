@@ -1,0 +1,216 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud/hud.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/cow_portrait.tscn" id="portrait"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/heart_row.tscn" id="hearts"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/meter_bar.tscn" id="meter"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/icon_counter.tscn" id="counter"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/banner.tscn" id="banner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/edge_marker.tscn" id="marker"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/threat_marker.tscn" id="threat"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/key_prompt.tscn" id="prompt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dash.svg" id="dash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/bolt.svg" id="bolt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/cow.svg" id="cow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/alien.svg" id="alien"]
+
+[sub_resource type="Gradient" id="grad"]
+offsets = PackedFloat32Array(0.55, 1)
+colors = PackedColorArray(1, 0.353, 0.212, 0, 1, 0.353, 0.212, 0.75)
+
+[sub_resource type="GradientTexture2D" id="vignette"]
+gradient = SubResource("grad")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.1, 0.5)
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("gd")
+threat_marker = ExtResource("threat")
+
+[node name="HurtFrame" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("vignette")
+expand_mode = 1
+
+[node name="Markers" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LabMarker" parent="Markers" instance=ExtResource("marker")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Pilot" type="HBoxContainer" parent="."]
+layout_mode = 1
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 640.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Portrait" parent="Pilot" instance=ExtResource("portrait")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Col" type="VBoxContainer" parent="Pilot"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Hearts" parent="Pilot/Col" instance=ExtResource("hearts")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DashMeter" parent="Pilot/Col" instance=ExtResource("meter")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("dash")
+bar_size = Vector2(230, 26)
+punch_when_full = true
+
+[node name="Wave" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 28.0
+offset_right = 250.0
+offset_bottom = 98.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="WaveLabel" type="Label" parent="Wave"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SubLabel"
+text = "Wave 1"
+
+[node name="AliensLeft" parent="Wave" instance=ExtResource("counter")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("alien")
+
+[node name="CowsSaved" parent="." instance=ExtResource("counter")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -192.0
+offset_top = 28.0
+offset_right = -32.0
+offset_bottom = 98.0
+grow_horizontal = 0
+icon = ExtResource("cow")
+
+[node name="Banner" parent="." instance=ExtResource("banner")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -800.0
+offset_top = 130.0
+offset_right = 800.0
+offset_bottom = 300.0
+grow_horizontal = 2
+
+[node name="Bottom" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -600.0
+offset_top = -260.0
+offset_right = 600.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 14
+alignment = 2
+
+[node name="LiftMeter" parent="Bottom" instance=ExtResource("meter")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("cow")
+label_key = "UI_LIFT_METER"
+fill_color = Color(1, 0.824, 0.247, 1)
+bar_size = Vector2(420, 46)
+
+[node name="FuryMeter" parent="Bottom" instance=ExtResource("meter")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("bolt")
+label_key = "UI_FURY_METER"
+bar_size = Vector2(560, 50)
+
+[node name="Prompts" type="HBoxContainer" parent="Bottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PromptFly" parent="Bottom/Prompts" instance=ExtResource("prompt")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+key_name = "KEY_WASD"
+pad_name = "PAD_LSTICK"
+action_key = "PROMPT_FLY"
+
+[node name="PromptShoot" parent="Bottom/Prompts" instance=ExtResource("prompt")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+key_name = "KEY_LMB"
+pad_name = "PAD_RSTICK"
+action_key = "PROMPT_SHOOT"
+
+[node name="PromptDash" parent="Bottom/Prompts" instance=ExtResource("prompt")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+key_name = "KEY_SHIFT"
+pad_name = "PAD_RB"
+action_key = "PROMPT_DASH"
+
+[node name="PromptBeam" parent="Bottom/Prompts" instance=ExtResource("prompt")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

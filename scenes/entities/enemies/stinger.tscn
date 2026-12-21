@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/enemies/stinger.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://assets/models/stinger.glb" id="model"]
+[ext_resource type="Script" path="res://scripts/components/juice/flash.gd" id="flash"]
+[ext_resource type="Script" path="res://scripts/components/juice/punch.gd" id="punch"]
+[ext_resource type="Script" path="res://scripts/components/spinner.gd" id="spinner"]
+[ext_resource type="Material" path="res://assets/materials/danger_orange.tres" id="orange"]
+
+[sub_resource type="SphereMesh" id="warn"]
+material = ExtResource("orange")
+radius = 0.85
+height = 1.7
+radial_segments = 8
+rings = 4
+
+[node name="Stinger" type="Node3D"]
+script = ExtResource("gd")
+
+[node name="Body" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Model" parent="Body" instance=ExtResource("model")]
+
+[node name="Warning" type="MeshInstance3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+cast_shadow = 0
+mesh = SubResource("warn")
+
+[node name="Spin" type="Node" parent="Body" node_paths=PackedStringArray("target")]
+script = ExtResource("spinner")
+target = NodePath("../Model/Blades")
+speed = 720
+
+[node name="HitFlash" type="Node" parent="Body"]
+unique_name_in_owner = true
+script = ExtResource("flash")
+hold_time = 0.03
+fade_time = 0.08
+
+[node name="Punch" type="Node" parent="Body"]
+unique_name_in_owner = true
+script = ExtResource("punch")
+amount = 0.18
+grow_time = 0.02
+settle_time = 0.14

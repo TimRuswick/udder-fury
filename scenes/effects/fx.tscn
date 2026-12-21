@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/effects/fx.gd" id="fx"]
+[ext_resource type="PackedScene" path="res://scenes/effects/spark.tscn" id="spark"]
+[ext_resource type="PackedScene" path="res://scenes/effects/explosion.tscn" id="explosion"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hurt.tscn" id="hurt"]
+[ext_resource type="PackedScene" path="res://scenes/effects/shell_break.tscn" id="shell_break"]
+[ext_resource type="PackedScene" path="res://scenes/effects/rescue.tscn" id="rescue"]
+[ext_resource type="PackedScene" path="res://scenes/effects/orange_spark.tscn" id="orange_spark"]
+
+[node name="Fx" type="Node3D"]
+script = ExtResource("fx")
+scenes = Array[PackedScene]([ExtResource("spark"), ExtResource("explosion"), ExtResource("hurt"), ExtResource("shell_break"), ExtResource("rescue"), ExtResource("orange_spark")])
+pool_sizes = Array[int]([24, 16, 3, 2, 2, 8])

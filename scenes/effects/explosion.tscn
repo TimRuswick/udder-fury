@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/effects/burst.gd" id="burst"]
+[ext_resource type="Material" path="res://assets/materials/glow_white.tres" id="glow_white"]
+[ext_resource type="Material" path="res://assets/materials/alien_light.tres" id="alien_light"]
+[ext_resource type="Material" path="res://assets/materials/alien_purple.tres" id="alien_purple"]
+
+[sub_resource type="Curve" id="swell"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.55), 0.0, 4.0, 0, 0, Vector2(0.4, 1.1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.5, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.55, 0.85), -0.6, -0.6, 0, 0, Vector2(1, 0), -2.4, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="shrink_tex"]
+curve = SubResource("shrink")
+
+[sub_resource type="SphereMesh" id="ball0"]
+material = ExtResource("glow_white")
+radius = 1.7
+height = 3.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="TorusMesh" id="ball1"]
+material = ExtResource("alien_light")
+inner_radius = 2.924
+outer_radius = 3.4
+rings = 20
+ring_segments = 4
+
+[sub_resource type="ParticleProcessMaterial" id="proc0"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 100
+initial_velocity_min = 7
+initial_velocity_max = 17
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+gravity = Vector3(0, -16, 0)
+damping_min = 2.0
+damping_max = 5.0
+scale_min = 0.5
+scale_max = 1.3
+scale_curve = SubResource("shrink_tex")
+
+[sub_resource type="PrismMesh" id="chunk0"]
+material = ExtResource("alien_purple")
+size = Vector3(0.62, 0.682, 0.496)
+
+[sub_resource type="ParticleProcessMaterial" id="proc1"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 100
+initial_velocity_min = 9
+initial_velocity_max = 20
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+gravity = Vector3(0, -10, 0)
+damping_min = 2.0
+damping_max = 5.0
+scale_min = 0.5
+scale_max = 1.3
+scale_curve = SubResource("shrink_tex")
+
+[sub_resource type="PrismMesh" id="chunk1"]
+material = ExtResource("alien_light")
+size = Vector3(0.4, 0.44, 0.32)
+
+[sub_resource type="ParticleProcessMaterial" id="proc2"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 120
+initial_velocity_min = 12
+initial_velocity_max = 24
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+gravity = Vector3(0, 0, 0)
+damping_min = 2.0
+damping_max = 5.0
+scale_min = 0.5
+scale_max = 1.3
+scale_curve = SubResource("shrink_tex")
+
+[sub_resource type="PrismMesh" id="chunk2"]
+material = ExtResource("glow_white")
+size = Vector3(0.3, 0.33, 0.24)
+
+[node name="Explosion" type="Node3D" node_paths=PackedStringArray("swells")]
+script = ExtResource("burst")
+length = 0.9
+swells = [NodePath("Flash1"), NodePath("Ring2")]
+swell_time = 0.16
+swell_curve = SubResource("swell")
+
+[node name="Flash1" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("ball0")
+
+[node name="Ring2" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("ball1")
+
+[node name="Chunks1" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)
+process_material = SubResource("proc0")
+draw_pass_1 = SubResource("chunk0")
+
+[node name="Chunks2" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)
+process_material = SubResource("proc1")
+draw_pass_1 = SubResource("chunk1")
+
+[node name="Chunks3" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 8
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+visibility_aabb = AABB(-12, -12, -12, 24, 24, 24)
+process_material = SubResource("proc2")
+draw_pass_1 = SubResource("chunk2")

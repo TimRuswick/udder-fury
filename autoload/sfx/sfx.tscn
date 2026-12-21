@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://autoload/sfx/sfx.gd" id="1_sfx"]
+
+[node name="Sfx" type="Node"]
+process_mode = 3
+script = ExtResource("1_sfx")
+
+[node name="Voices" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Voice00" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice01" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice02" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice03" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice04" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice05" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice06" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice07" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice08" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice09" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice10" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice11" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice12" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice13" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice14" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice15" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice16" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice17" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice18" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice19" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice20" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice21" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice22" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"
+
+[node name="Voice23" type="AudioStreamPlayer" parent="Voices"]
+bus = &"SFX"

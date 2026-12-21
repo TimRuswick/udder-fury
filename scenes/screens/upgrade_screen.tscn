@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/upgrade_screen.gd" id="gd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/upgrade_card.tscn" id="card"]
+[ext_resource type="Script" path="res://scripts/defs/upgrade_def.gd" id="def"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/whole_milk.tres" id="whole_milk"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/fast_pour.tres" id="fast_pour"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/udder_spray.tres" id="udder_spray"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/curdled_rounds.tres" id="curdled_rounds"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/moossiles.tres" id="moossiles"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/cowbells.tres" id="cowbells"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/hot_hooves.tres" id="hot_hooves"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/strong_beam.tres" id="strong_beam"]
+[ext_resource type="Resource" path="res://assets/data/upgrades/thick_hide.tres" id="thick_hide"]
+
+[node name="UpgradeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("gd")
+upgrades = Array[ExtResource("def")]([ExtResource("whole_milk"), ExtResource("fast_pour"), ExtResource("udder_spray"), ExtResource("curdled_rounds"), ExtResource("moossiles"), ExtResource("cowbells"), ExtResource("hot_hooves"), ExtResource("strong_beam"), ExtResource("thick_hide")])
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.078, 0.063, 0.227, 0.45)
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -720.0
+offset_top = -400.0
+offset_right = 720.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Head" type="Label" parent="Col"]
+layout_mode = 2
+theme_type_variation = &"HeadLabel"
+text = "UI_PICK_UPGRADE"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="Card1" parent="Col/Cards" instance=ExtResource("card")]
+layout_mode = 2
+
+[node name="Card2" parent="Col/Cards" instance=ExtResource("card")]
+layout_mode = 2
+
+[node name="Card3" parent="Col/Cards" instance=ExtResource("card")]
+layout_mode = 2
+
+[node name="More" type="Label" parent="Col"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"SubLabel"
+theme_override_colors/font_color = Color(1, 0.824, 0.247, 1)
+horizontal_alignment = 1

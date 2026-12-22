@@ -1,8 +1,11 @@
 # Udder Fury
 
-Godot 4.8 (GL Compatibility) project. This repo is `udder-fury/` inside the workspace
-folder `../` — read `../CLAUDE.md` first: it says where tools, screenshots, source files, docs
-and deleted files go (never in this repo), plus the Godot and git rules for this machine.
+Godot 4.8 (GL Compatibility) project.
+
+**If `../CLAUDE.md` exists**, this repo is `udder-fury/` inside the author's workspace folder: read
+that file first. It says where tools, screenshots, source files, docs and deleted files go (never
+in this repo), plus the Godot and git rules for this machine. **In a plain clone** it isn't there:
+skip everything below that points at `../`. The game doesn't need any of it.
 
 - Design: `../DOCS/GAME-DESIGN.md`. Tasks: `../TO-DO.md`.
 - Folders: `assets/` (models, materials, sprites/<category>/, audio/sfx|music, data, fonts,
